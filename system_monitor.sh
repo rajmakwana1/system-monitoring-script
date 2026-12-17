@@ -17,15 +17,15 @@ log_message() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $MESSAGE" | tee -a "$LOG_FILE"
 }
 
-echo "=========================================="
+
 echo "       SYSTEM MONITORING REPORT"
-echo "=========================================="
+
 
 log_message "System monitoring started."
 
-# ==========================================
+
 # 1. DISK USAGE MONITORING
-# ==========================================
+
 
 echo ""
 echo "Checking Disk Usage..."
@@ -40,9 +40,9 @@ else
     log_message "OK: Disk usage is normal: ${DISK_USAGE}%"
 fi
 
-# ==========================================
+
 # 2. MEMORY USAGE MONITORING
-# ==========================================
+
 
 echo ""
 echo "Checking Memory Usage..."
@@ -57,18 +57,18 @@ else
     log_message "OK: Memory usage is normal: ${MEMORY_USAGE}%"
 fi
 
-# ==========================================
+
 # 3. TOP CPU CONSUMING PROCESSES
-# ==========================================
+
 
 echo ""
 echo "Top 5 CPU Consuming Processes:"
 
 ps -eo pid,comm,%cpu --sort=-%cpu | head -n 6
 
-# ==========================================
+
 # 4. TOP MEMORY CONSUMING PROCESSES
-# ==========================================
+
 
 echo ""
 echo "Top 5 Memory Consuming Processes:"
