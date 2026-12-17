@@ -75,14 +75,12 @@ echo "Top 5 Memory Consuming Processes:"
 
 ps -eo pid,comm,%mem --sort=-%mem | head -n 6
 
-# ==========================================
 # 5. MONITORING COMPLETED
-# ==========================================
+
 
 echo ""
 log_message "System monitoring completed."
 
-echo "=========================================="
 echo "          MONITORING FINISHED"
-echo "=========================================="
+
 
